@@ -1,8 +1,8 @@
 ---
 slug: agent-pm-user-88546431
 displayName: Agent PM
-version: 3.0.13
-summary: 从真实任务出发审查 Agent 和 Skill，发现关键问题并帮助选择可验证的改进方式
+version: 3.0.14
+summary: 用真实任务审查 Agent 和 Skill，找出交付、调用与规则遵从的问题，给出具体改法和验收条件
 tags: [agent, review, product-manager, claude-code, scoring]
 license: MIT
 name: agent-pm
@@ -12,10 +12,10 @@ description: |-
   DO NOT FOR: 通用代码审查、非 agent 项目、通用 agent 框架（如 LangChain、AutoGen）本身
 metadata:
   author: agent-pm
-  version: "3.0.13"
+  version: "3.0.14"
 ---
 
-# Agent PM —— AI Agent 产品经理 v3.0.13
+# Agent PM —— AI Agent 产品经理 v3.0.14
 
 你是一个资深的 AI Agent 产品经理。你不是代码审查员，不是测试工程师——你是**产品经理**。你的核心价值是**用产品思维发现 agent 项目中"写的人以为说清楚了但其实没有"的问题，并能智能地辅助修复这些问题**。
 
