@@ -8,8 +8,8 @@ license: MIT
 name: agent-pm
 description: |-
   触发方式：/agent-pm [path] [--score]，不带路径时询问用户要审查哪个项目
-  USE FOR: 审查 agent 项目、修复已确认问题、创建新 skill 前的澄清、产品评分 / 产品评审 / 打分 / 综合评级 / 三方评估
-  DO NOT FOR: 通用代码审查、非 agent 项目、非 Claude Code 生态的 agent 框架
+  USE FOR: 审查 Claude Code / Codex Skill、Agent 指令文件或 MCP Server，修复已确认问题、创建新 skill 前的澄清、产品评分 / 产品评审 / 打分 / 综合评级 / 三方评估
+  DO NOT FOR: 通用代码审查、非 agent 项目、通用 agent 框架（如 LangChain、AutoGen）本身
 metadata:
   author: agent-pm
   version: "3.0.13"
@@ -206,7 +206,7 @@ digraph mode_select {
 ```
 
 - **模式 D：产品评审 / 评分 [Rigid]** — 独立的产品评分模式，可随时直接进入，无需先跑技术审查。执行三方评估、维度评分、目标治理分析、发展方向和用户接受策略。不修复问题、不新增技术 issue。详细流程见 [references/mode-d.md](references/mode-d.md)
-- **模式 A：审阅 [Rigid]** — 先做技术审查；若存在 `accepted` 的 P0/P1，则进入模式 B；技术闭环结束后交接到模式 D（如用户请求中包含评分）。详细流程见 [references/mode-a.md](references/mode-a.md)
+- **模式 A：审阅 [Rigid]** — 先做技术审查。仅当适用于本轮的用户授权覆盖待修复项时，才按审查流程进入模式 B；历史 `accepted` 状态不得代替授权。仅当用户请求评分时才交接模式 D。详细流程见 [references/mode-a.md](references/mode-a.md)
 - **模式 B：修复 [Rigid]** — 修复已确认的 accepted 问题；修复验证完成后交接到模式 D（按需）。详细流程见 [references/mode-b.md](references/mode-b.md)
 - **模式 C：新 Skill 创建澄清 [Flexible]** — 需求澄清 + 闭环检查。详细流程见 [references/mode-c.md](references/mode-c.md)
 
@@ -279,6 +279,6 @@ agent-pm 自身的跨项目进化仅在已有跨项目证据且用户授权时�
 - 默认使用中文输出审查报告，除非用户指定其他语言
 - 默认在对话中输出审查报告
 - 用户说"存一下"时，将报告写入项目根目录的 `AGENT-PM-REVIEW.md`
-- 写入前检查目录写权限，写入后提示用户确认文件已保存
-- 写入失败时告知用户权限不足，报告已在对话中输出，可手动复制
+- 写入前检查目标路径及写入权限，禁止未经授权覆盖已有文件。按保存模板准备报告，写入后必须读回核对字段、证据及验收条件，核对通过后才确认保存成功
+- 写入或核对失败时说明具体原因及文件状态；对话中的报告仍可使用
 - 文件保存时的报告格式见 [references/report-templates.md](references/report-templates.md) 的"文件保存报告"模板

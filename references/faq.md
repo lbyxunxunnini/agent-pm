@@ -6,14 +6,14 @@
 
 轻量项目（单个 Skill 文件）1-2 分钟，复杂项目（多文件 + MCP Server）3-5 分钟。产品评审额外 2-3 分钟。
 
-### Q: 能审查非 Claude Code 项目吗？
+### Q: 能审查 Codex Skill 吗？
 
-不支持。agent-pm 专为 Claude Code 生态设计，支持三类项目：
-- Skill 文件（skill.md）
-- CLAUDE.md / 指令文件
+能。agent-pm 支持三类项目：
+- Claude Code / Codex Skill（`SKILL.md` 及相关工作流）
+- `CLAUDE.md` 等 Agent 指令文件
 - MCP Server
 
-LangChain、AutoGen 等非 Claude Code 框架不在审查范围内。
+LangChain、AutoGen 等通用 Agent 框架本身不在审查范围内。
 
 ### Q: 审查结果不准确怎么办？
 
