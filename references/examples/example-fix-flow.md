@@ -205,7 +205,8 @@
 
 ### 产品评审交接
 - status: pending_after_fix
-- next_prompt: "修复验证完成，要继续做产品评审吗？"
+- next_action: ask_user
+- next_prompt: "修复验证完成了，要对修复后的项目做一次产品评分吗？"
 ```
 
 ---

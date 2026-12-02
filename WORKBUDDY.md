@@ -14,6 +14,8 @@
 
 ## 同步通用版本
 
+每次修改或优化前，必须完整读完[防止模型返工](防止模型返工.md)，核对需要保留的流程。
+
 1. 在独立工作区核对 `workbuddy` 分支和要同步的主线标签，检查未提交变更。将通用版的审查规则、流程、示例和报告模板同步到适配分支，并保留 WorkBuddy 专用字段和宿主模块。版本沿用本次指定的主线版本。
 2. 核对 `SKILL.md` 开头的 YAML。保留技能标识 `name: agent-pm`，填写 WorkBuddy 所需的 `display_name`、`display_name_en`、`description`、`description_zh`、`description_en`、`version` 和 `author`。`examples_zh` 与 `examples_en` 使用对应的真实审查场景。`display_name` 用于市场展示，是否可用以平台提交校验为准。[WorkBuddy 技能格式](https://open.workbuddy.cn/docs/skill)
 3. 将运行时文档放在 `references/`，保留子目录及按需读取规则。核对 Markdown 相对链接能在解包后定位到目标。WorkBuddy 原生引用使用 `@references/文件名.md`，实际加载以目标宿主结果为准。
