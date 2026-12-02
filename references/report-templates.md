@@ -29,7 +29,11 @@
 
 ### 待验证风险
 - 假设、缺失证据与验证方法；不称为已确认问题。
+
+这些问题要逐项讨论、按建议修复，还是先只看报告？
 ```
+
+交接问题用于对话，按模式 A 的用户选择和实际发现调整。
 
 ## 修复计划
 
@@ -47,7 +51,7 @@
 4. APM-DESIGN-003 [P2] 问题描述 → status: deferred
 5. APM-OUTPUT-004 [P3] 问题描述 → status: deferred
 
-→ 确认修复顺序？(Y/n/调整)
+授权范围和关键取舍未定时，询问用户需要决定的事项。
 ```
 
 ## 修复验证报告
@@ -80,8 +84,8 @@
 
 ### 产品评审交接
 - status: pending_after_fix / completed / skipped_by_user
-- next_action: enter_mode_d / none
-- next_prompt: 无
+- next_action: ask_user / enter_mode_d / none
+- next_prompt（等待用户选择时）: 修复验证完成了，要对修复后的项目做一次产品评分吗？
 ```
 
 ## ProductReviewSpec
@@ -268,7 +272,7 @@ X.X / 5.0（证据充分时按权重计算；否则说明无法评分及覆盖�
 - 项目路径：/path/to/project
 - 项目类型：skill / CLAUDE.md / MCP server
 - 产品评审状态：pending_after_tech_review / pending_after_fix / completed / skipped_by_user / not_requested_in_this_round
-- 产品评审交接动作：enter_mode_d / none
+- 产品评审交接动作：ask_user / enter_mode_d / none
 
 ## 技术审查
 
@@ -285,9 +289,9 @@ X.X / 5.0（证据充分时按权重计算；否则说明无法评分及覆盖�
 - Backlog：[deferred issue 列表]
 
 ## 产品评审（如有，未执行则标注"未执行"）
-- 状态：[completed / skipped_by_user / not_requested_in_this_round]
+- 状态：[pending_after_fix / completed / skipped_by_user / not_requested_in_this_round]
 - 触发时机：[tech_review / fix_verification / -]
-- 若未执行，记录原因：[用户跳过 / 本轮未进入该阶段（not_requested_in_this_round） / -]
+- 若未执行，记录原因：[等待用户决定 / 用户跳过 / 本轮未进入该阶段]
 - 若已执行，（同对话报告格式）
 
 ## 自定义规则更新（如有）

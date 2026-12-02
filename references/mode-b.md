@@ -39,8 +39,8 @@ digraph mode_b {
     verify [label="B-Step 5: 修复验证\n- diff 驱动\n- 验收条件检查\n- 回归检查"];
     all_fixed [shape=diamond label="全部 P0/P1 fixed?"];
     ledger [label="B-Step 6: 台账更新\n- 记录 issue 最终状态\n- 提炼候选规则"];
-    product [shape=diamond label="继续产品评审?"];
-    handoff [label="B-Step 7: 交接产品评审\n- 按请求进入多维度评分\n- 沿用本轮审查上下文"];
+    product [shape=diamond label="询问是否继续产品评审\n等用户选择"];
+    handoff [label="B-Step 7: 进入产品评审\n沿用本轮修复上下文"];
     end [shape=doublecircle label="本轮结束"];
 
     start -> dep;
@@ -173,7 +173,7 @@ digraph mode_b {
 逐项记录检查对象、方法、结果和证据。自动检查、AI 评估和人工确认可以并存；分别标注通过、失败、未执行或受阻及限制。人工确认仅在授权或结果判断确有需要时进行，不作为所有任务的门禁。
 
 **5c. 停止条件**
-- 若所有 `accepted` 的 P0/P1 都为 `fixed`，且无本次 diff 直接引入的 P0/P1 回归：进入 B-Step 6 收尾，并按需要交接到产品评审
+- 本轮授权且选定的修复项已处理并完成验收，且无本次 diff 直接引入的 P0/P1 回归：进入 B-Step 6 收尾，然后执行 B-Step 7
 - 若存在 `partially_fixed` 或 `failed` 的 P0/P1：只针对这些 issue 继续修复，不得重新开放完整审查
 - 若验收因环境、权限或必要的用户确认而未执行或受阻：保持 `fixed_pending_verification` 或符合实际的状态，报告阻断与未验证范围；等待条件具备或必要的用户决策，不反复修复，也不宣称已完成闭环
 - 若用户要求处理 backlog：开启新一轮审查或新一轮修复，不混入当前闭环
@@ -194,4 +194,10 @@ digraph mode_b {
 
 ## B-Step 7: 产品评审交接
 
-仅当用户请求评分或产品评审时进入 [模式 D](mode-d.md)，传递目标项目、修复状态及尚未解决的问题。用户只要求修复时，完成验证后直接交付，不主动追加评分确认。台账写入遵守用户授权和项目规则。
+修复验证完成后，必须在交付回复末尾自然地询问一次，例如「修复验证完成了，要对修复后的项目做一次产品评分吗？」在对话中保留 `product_review_gate: pending_after_fix`，等待用户回答。用户已明确要求修完直接评分或跳过评分时，按其决定执行。
+
+- 用户同意：进入 [模式 D](mode-d.md)，传递目标项目、原审查上下文、修复后快照、验证结果和尚未解决的问题。
+- 用户跳过：记录 `skipped_by_user`，结束本轮。
+- 用户要求先做其他事或稍后再评：按其顺序处理，保留等待状态，直到用户明确同意或跳过。
+
+台账写入遵守用户授权和项目规则。
