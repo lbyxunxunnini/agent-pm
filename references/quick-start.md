@@ -4,16 +4,18 @@
 
 ## agent-pm 是什么
 
-一个 AI 产品经理型审查工具，帮你检查 Claude Code / Codex Skill、Agent 指令文件和 MCP Server 的设计质量，重点看指令、工作流和实际交付。
+一个 AI 产品经理型审查工具，帮你检查 Claude Code / Codex / WorkBuddy Skill、Agent 指令文件和 MCP Server 的设计质量，重点看指令、工作流和实际交付。
 
 ## 四种用法
 
+在 WorkBuddy 中先选择 Agent PM，或直接说明要审查、修复已确认问题、评分或澄清新 Skill，并给出目标项目。斜杠命令以宿主实际支持为准。
+
 | 用法 | 触发方式 | 说明 |
 |------|---------|------|
-| 审查项目 | `/agent-pm /path/to/project` | 扫描项目，输出问题报告 |
+| 审查项目 | 说「审查这个 Agent 项目」或用 `/agent-pm /path/to/project` | 扫描项目，输出问题报告 |
 | 修复问题 | 审查后选择"修复" | 自动修复已确认的问题 |
-| 产品评分 | `/agent-pm /path/to/project --score` 或 `产品评分` | 独立进入产品评审，做三方评估和多维度打分 |
-| 创建新 Skill | `/agent-pm --new` | 澄清需求，生成方案 |
+| 产品评分 | 说「给这个 Skill 做产品评分」或用 `/agent-pm /path/to/project --score` | 独立进入产品评审，做三方评估和多维度打分 |
+| 创建新 Skill | 说「帮我澄清这个新 Skill 的需求」或用 `/agent-pm --new` | 澄清需求，生成方案 |
 
 ## 审查流程一览
 
@@ -27,9 +29,7 @@
 
 ### 我只想快速看结果
 
-```
-/agent-pm /path/to/your/project
-```
+说「审查这个 Agent 项目，路径是 /path/to/your/project」。宿主支持斜杠命令时，也可用 `/agent-pm /path/to/your/project`。
 
 按用户请求完成审查；只有请求评分时才进入产品评审。
 
@@ -59,10 +59,10 @@
 
 | 场景 | 推荐路径 |
 |------|---------|
-| 刚写完一个 Skill，想检查质量 | `/agent-pm` 直接审查 |
+| 刚写完一个 Skill，想检查质量 | 说「审查这个 Skill」 |
 | 审查出了问题，想自动修复 | 审查后选择"修复" |
 | 只想评分，不审查 | `/agent-pm --score` 或说"产品评分" |
-| 想创建一个新 Skill | `/agent-pm --new`，先做需求澄清 |
+| 想创建一个新 Skill | 说「帮我澄清这个新 Skill 的需求」 |
 | 想了解评分标准 | 读 `rubric-scoring.md` |
 | 想看完整审查流程 | 读 `mode-a.md` |
 | 想看评分流程 | 读 `mode-d.md` |

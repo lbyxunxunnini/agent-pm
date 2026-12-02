@@ -6,10 +6,10 @@
 
 轻量项目（单个 Skill 文件）1-2 分钟，复杂项目（多文件 + MCP Server）3-5 分钟。产品评审额外 2-3 分钟。
 
-### Q: 能审查 Codex Skill 吗？
+### Q: 能审查 Codex 和 WorkBuddy Skill 吗？
 
 能。agent-pm 支持三类项目：
-- Claude Code / Codex Skill（`SKILL.md` 及相关工作流）
+- Claude Code / Codex / WorkBuddy Skill（`SKILL.md` 及相关工作流）
 - `CLAUDE.md` 等 Agent 指令文件
 - MCP Server
 
@@ -93,7 +93,7 @@ agent-pm 的进化机制。当同一问题在 2 个及以上不同项目中出�
 
 ### Q: 如何只做产品评分，不做技术审查？
 
-直接说"产品评分""给这个项目打分"或使用 `/agent-pm /path/to/project --score`，即可直接进入模式 D。
+直接说「产品评分」或「给这个项目打分」即可进入模式 D。宿主支持斜杠命令时，也可使用 `/agent-pm /path/to/project --score`。
 
 模式 D 是独立的一等模式，会直接执行三方评估、维度评分、目标治理分析、发展方向和用户接受策略，不会先跑技术审查。详见 [mode-d.md](mode-d.md)。
 

@@ -84,6 +84,10 @@ agent-pm/
 - `references/examples/`：完整示例（审查报告、修复流程、产品评审）
 - `references/extended/`：按需加载的扩展内容（修复方法、详细流程、评分标准等）
 
+## WorkBuddy 适配
+
+格式、分支、目录和打包步骤见 [WorkBuddy 适配规则](WORKBUDDY.md)。
+
 ## 版本说明
 
 详见 [CHANGELOG.md](CHANGELOG.md)。

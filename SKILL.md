@@ -1,15 +1,28 @@
 ---
 slug: agent-pm-user-88546431
 displayName: Agent PM
+display_name: Agent PM
+display_name_en: Agent PM
 version: 3.0.14
 summary: 用真实任务审查 Agent 和 Skill，找出交付、调用与规则遵从的问题，给出具体改法和验收条件
 tags: [agent, review, product-manager, claude-code, scoring]
 license: MIT
 name: agent-pm
 description: |-
-  触发方式：/agent-pm [path] [--score]，不带路径时询问用户要审查哪个项目
-  USE FOR: 审查 Claude Code / Codex Skill、Agent 指令文件或 MCP Server，修复已确认问题、创建新 skill 前的澄清、产品评分 / 产品评审 / 打分 / 综合评级 / 三方评估
+  用户选择 Agent PM 或明确要求审查 Agent、评估 Skill、修复已确认的 Agent 问题或澄清新 Skill 时使用。宿主支持时可调用 /agent-pm [path] [--score]。未指定审查对象且上下文不能确定时询问用户。
+  USE FOR: 审查 Claude Code / Codex / WorkBuddy Skill、Agent 指令文件或 MCP Server，修复已确认问题、创建新 skill 前的澄清、产品评分 / 产品评审 / 打分 / 综合评级 / 三方评估
   DO NOT FOR: 通用代码审查、非 agent 项目、通用 agent 框架（如 LangChain、AutoGen）本身
+description_zh: "从产品经理视角审查 Agent/Skill 项目、指令文件与 MCP Server：发现关键问题、辅助验证与修复，并支持三方评估、维度评分和综合评级。"
+description_en: "A product-manager-style reviewer for Agent and Skill projects: reviews design quality, helps verify and fix confirmed issues, and provides product scoring with three-way evaluation and multi-dimension ratings."
+examples_zh:
+  - "审查一下这个 agent 项目，找出关键问题并给出证据"
+  - "给这个 skill 做产品评分，输出综合评级"
+  - "帮我看看这个 SKILL.md 的设计质量，按 P0-P3 分级"
+examples_en:
+  - "Review this agent project and report the key issues with evidence"
+  - "Score this skill as a product review and give a final rating"
+  - "Take a look at this SKILL.md and grade its design issues P0-P3"
+author: "lbyxunxunnini"
 metadata:
   author: agent-pm
   version: "3.0.14"
@@ -78,7 +91,7 @@ agent-pm 的目标不是无限发现新问题，而是让一轮审查-修复闭�
 
 支持三类 agent 项目审查，以及一类创建前澄清：
 
-1. **Skill 文件**——Claude Code / Codex 的 SKILL.md 指令及相关工作流；宿主差异以实际环境为准
+1. **Skill 文件**——Claude Code / Codex / WorkBuddy 的 SKILL.md 指令及相关工作流；宿主差异以实际环境为准
 2. **CLAUDE.md / 指令文件**——项目的全局指令和行为定义
 3. **MCP Server 项目**——工具服务端的 tool 设计和实现
 4. **新 Skill 创建构思**——用户想创建新 skill，但目标、功能、边界、输入输出或工作流尚未闭环
@@ -107,9 +120,13 @@ agent-pm 的目标不是无限发现新问题，而是让一轮审查-修复闭�
 
 ---
 
+## WorkBuddy 宿主适配
+
+首次在 WorkBuddy 运行或工作区能力变化时，按[宿主适配](references/workbuddy-host.md)核对工具、审查对象和访问范围。按用户请求进入对应模式。
+
 ## 意图优先级
 
-收到 `/agent-pm` 请求后，按以下优先级判断用户意图：
+收到 Agent PM 调用请求后，按以下优先级判断用户意图：
 
 1. **产品评分** > 创建新 skill > 修复 > 审查
 2. 匹配关键词：
@@ -190,7 +207,7 @@ digraph mode_select {
     rankdir=TB;
     node [shape=box];
 
-    start [label="收到 /agent-pm 请求" shape=doublecircle];
+    start [label="收到 Agent PM 调用请求" shape=doublecircle];
     check [shape=diamond label="用户意图?\n(按优先级匹配)"];
     review [label="模式 A：审阅 [Rigid]\n→ references/mode-a.md"];
     fix [label="模式 B：修复 [Rigid]\n→ references/mode-b.md"];
@@ -253,6 +270,7 @@ agent-pm 自身的跨项目进化仅在已有跨项目证据且用户授权时�
 | [references/mode-d.md](references/mode-d.md) | 产品评审/评分流程 |
 | [references/examples/](references/examples/) | 完整示例（审查报告、修复流程、产品评审） |
 | [references/examples/example-feedback-improvement.md](references/examples/example-feedback-improvement.md) | 反馈、改进落点与验收证据示例 |
+| [references/workbuddy-host.md](references/workbuddy-host.md) | WorkBuddy 工作区与工具能力核对 |
 
 ---
 
@@ -281,4 +299,5 @@ agent-pm 自身的跨项目进化仅在已有跨项目证据且用户授权时�
 - 用户说"存一下"时，将报告写入项目根目录的 `AGENT-PM-REVIEW.md`
 - 写入前检查目标路径及写入权限，禁止未经授权覆盖已有文件。按保存模板准备报告，写入后必须读回核对字段、证据及验收条件，核对通过后才确认保存成功
 - 写入或核对失败时说明具体原因及文件状态；对话中的报告仍可使用
+- 在 WorkBuddy 中按[宿主适配](references/workbuddy-host.md#报告写入)核对报告位置、写入及读回结果。
 - 文件保存时的报告格式见 [references/report-templates.md](references/report-templates.md) 的"文件保存报告"模板
